@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UCA MÓVIL: transporte, horarios y material de clase para estudiantes de la UCA.">
+<title>UCA MÓVIL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></symbol>
+ <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M7 19v2M17 19v2"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-7-7-11a7 7 0 0114 0c0 4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 11l2-4h12l2 4"/><rect x="3" y="11" width="18" height="6" rx="2"/></symbol>
+ <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0112 0l1 7H5zM10 20h4"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h11M16 8l4 4-4 4"/></symbol>
+</svg>
+
+<div class="app" id="app">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 1 Bienvenida -->
+<section class="screen welcome" data-screen="bienvenida">
+  <div class="logo"><svg class="ic xl"><use href="#i-bus"/></svg><b>UCA MÓVIL</b></div>
+  <h1>Bienvenido a UCA MÓVIL</h1>
+  <p>Muévete, organízate y aprende</p>
+  <div class="stack">
+    <button class="btn light" data-go="login">Iniciar sesión</button>
+    <button class="btn ghost" data-go="registro">Crear cuenta</button>
+    <button class="link-w" data-ms>Usa tu cuenta de Microsoft</button>
+  </div>
+</section>
+
+<!-- 2 Login -->
+<section class="screen" data-screen="login">
+  <h1>Iniciar sesión</h1><p class="muted">Usa tu correo institucional</p>
+  <form id="f-login" class="form" novalidate>
+    <input class="campo" name="correo" type="email" placeholder="Correo institucional" autocomplete="email" required>
+    <input class="campo" name="pass" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+    <div class="row"><label><input type="checkbox" checked> Recordarme</label><button type="button" class="link" data-toast="Te enviaremos un enlace a tu correo">¿Olvidaste tu contraseña?</button></div>
+    <button class="btn prim">Iniciar sesión</button>
+  </form>
+  <button class="btn sec" data-ms>Continuar con Microsoft</button>
+  <p class="foot muted">¿No tienes cuenta? <button class="link" data-go="registro">Crear cuenta</button></p>
+</section>
+
+<!-- 3 Registro -->
+<section class="screen" data-screen="registro">
+  <header class="top"><button class="back" data-back aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button><h2>Crear cuenta</h2></header>
+  <h1>Únete a UCA MÓVIL</h1><p class="muted">Completa tus datos para empezar</p>
+  <form id="f-reg" class="form" novalidate>
+    <input class="campo" name="nombre" placeholder="Nombre completo" autocomplete="name">
+    <input class="campo" name="carne" placeholder="Carné UCA">
+    <input class="campo" name="correo" type="email" placeholder="Correo institucional" autocomplete="email">
+    <input class="campo" name="pass" type="password" placeholder="Contraseña" autocomplete="new-password">
+    <button class="btn prim">Crear cuenta</button>
+  </form>
+  <p class="foot muted">¿Ya tienes cuenta? <button class="link" data-go="login">Inicia sesión</button></p>
+</section>
+
+<!-- 4 Inicio -->
+<section class="screen" data-screen="inicio">
+  <p class="muted" id="saludo"></p><h1>¿A dónde vas hoy?</h1>
+  <button class="hero" data-go="planificar">
+    <span class="pt"><svg class="ic"><use href="#i-pin"/></svg><small>Tu ubicación</small><b>La Palma</b></span>
+    <span class="pt dest"><svg class="ic"><use href="#i-pin"/></svg><small>Destino</small><b>UCA · Antiguo Cuscatlán</b></span>
+    <strong>25 min</strong><small id="arribo"></small><em>Salir en 5 min</em>
+  </button>
+  <h3>Cómo llegar</h3>
+  <div class="list" id="l-llegar"></div>
+  <h3>Tu campus</h3>
+  <div class="gallery">
+    <figure><picture><source srcset="img/campus-1.webp" type="image/webp"><img src="img/campus-1.jpg" alt="Edificio principal de la UCA" width="400" height="300" loading="lazy" decoding="async"></picture></figure>
+    <figure><picture><source srcset="img/campus-2.webp" type="image/webp"><img src="img/campus-2.jpg" alt="Áreas verdes del campus" width="400" height="300" loading="lazy" decoding="async"></picture></figure>
+    <figure><picture><source srcset="img/campus-3.webp" type="image/webp"><img src="img/campus-3.jpg" alt="Biblioteca de la UCA" width="400" height="300" loading="lazy" decoding="async"></picture></figure>
+  </div>
+</section>
+
+<!-- 5 Planificar -->
+<section class="screen" data-screen="planificar">
+  <header class="top"><button class="back" data-back aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button><h2>Planificar ruta</h2></header>
+  <div class="fijo"><svg class="ic"><use href="#i-pin"/></svg>Tu ubicación · La Palma</div>
+  <div class="fijo dest"><svg class="ic"><use href="#i-pin"/></svg>UCA · Antiguo Cuscatlán</div>
+  <div class="seg" id="seg"><button data-now="1" class="on">Ir ahora</button><button data-now="0">Salir más tarde</button></div>
+  <button class="btn prim" data-toast="Rutas actualizadas">Buscar ruta</button>
+  <div class="mapa" role="img" aria-label="Mapa de la ruta"></div>
+  <h3>Rutas sugeridas</h3><div class="list" id="l-rutas"></div>
+</section>
+
+<!-- 6 Waze -->
+<section class="screen" data-screen="waze">
+  <header class="top"><button class="back" data-back aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button><h2>Ruta con Waze</h2></header>
+  <div class="mapa tall" role="img" aria-label="Mapa de la ruta"></div>
+  <div class="card"><span class="chip">Mejor ruta · Tráfico habitual</span><strong class="big">32 min</strong>
+  <p class="muted"><svg class="ic g"><use href="#i-pin"/></svg> Blvrd. La Sultana, Antiguo Cuscatlán, La Libertad · UCA</p></div>
+  <div class="two"><button class="btn sec" data-go="recordatorios">Salir más tarde</button><button class="btn prim" id="b-waze">Ir ahora</button></div>
+</section>
+
+<!-- 7 Uber -->
+<section class="screen" data-screen="uber">
+  <header class="top"><button class="back" data-back aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button><h2>Elegir viaje</h2></header>
+  <div class="mapa" role="img" aria-label="Mapa de la ruta"></div>
+  <div class="list" id="l-uber"></div>
+  <button class="btn prim" id="b-uber"></button><button class="btn sec" data-back>Cancelar</button>
+</section>
+
+<!-- 8 Horarios -->
+<section class="screen" data-screen="horarios">
+  <h1>Horarios</h1><div class="dias" id="dias"></div>
+  <h3 id="dia-t"></h3><div class="list" id="l-horario"></div>
+  <button class="btn sec" id="b-addclase">+ Agregar clase</button>
+</section>
+
+<!-- 9 Clases -->
+<section class="screen" data-screen="clases">
+  <h1>Clases</h1><p class="muted">Toca una materia para ver su material</p><div class="list" id="l-clases"></div>
+</section>
+
+<!-- 10 Material -->
+<section class="screen" data-screen="material">
+  <header class="top"><button class="back" data-back aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button><h2>Material</h2></header>
+  <h3 id="mat-t"></h3><div class="list" id="l-mat"></div>
+  <input type="file" id="pdf" accept="application/pdf" hidden>
+  <button class="btn sec" id="b-pdf">+ Subir PDF</button>
+</section>
+
+<!-- 11 Recordatorios -->
+<section class="screen" data-screen="recordatorios">
+  <header class="top"><button class="back" data-back aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button><h2>Recordatorios</h2></header>
+  <p class="muted">No olvides tu ruta. Recibe alertas antes de tus clases para tomar el bus a tiempo.</p>
+  <div class="list" id="l-rec"></div><button class="btn sec" id="b-addrec">+ Crear recordatorio</button>
+</section>
+
+<!-- 12 Perfil -->
+<section class="screen" data-screen="perfil">
+  <h1>Perfil</h1>
+  <div class="card perfil"><span class="avatar"><svg class="ic"><use href="#i-user"/></svg></span><div><b id="p-nombre"></b><small class="muted" id="p-sub"></small></div></div>
+  <div class="list menu">
+    <button class="item" id="b-edit"><svg class="ic"><use href="#i-user"/></svg>Editar perfil</button>
+    <button class="item" data-go="planificar"><svg class="ic"><use href="#i-pin"/></svg>Mis rutas favoritas</button>
+    <button class="item" data-toast="Historial: próximamente"><svg class="ic"><use href="#i-cal"/></svg>Historial de viajes</button>
+    <button class="item" data-go="recordatorios"><svg class="ic"><use href="#i-bell"/></svg>Recordatorios</button>
+    <button class="item out" id="b-logout"><svg class="ic"><use href="#i-out"/></svg>Cerrar sesión</button>
+  </div>
+</section>
+
+<nav class="nav" id="nav" aria-label="Principal">
+  <a href="#inicio" data-t="inicio"><svg class="ic"><use href="#i-home"/></svg>Inicio</a>
+  <a href="#planificar" data-t="planificar"><svg class="ic"><use href="#i-bus"/></svg>Rutas</a>
+  <a href="#horarios" data-t="horarios"><svg class="ic"><use href="#i-cal"/></svg>Horarios</a>
+  <a href="#clases" data-t="clases"><svg class="ic"><use href="#i-book"/></svg>Clases</a>
+  <a href="#perfil" data-t="perfil"><svg class="ic"><use href="#i-user"/></svg>Perfil</a>
+</nav>
+</div>
+</body>
+</html>
